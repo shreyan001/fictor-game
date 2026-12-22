@@ -1,0 +1,73 @@
+{
+  "title": "Fictor — Programmable Construct Sandbox (Wave 00)",
+  "subtitle": "Green = Verified | Amber = Building | Red = Blocked | Gray = Parked | Dashed = Frozen Contract Check",
+  "lanes": [
+    "Control Plane & Contracts",
+    "Core Runtime (Luanti + Logic)",
+    "Local AI & Spectator Surfaces"
+  ],
+  "nodes": [
+    {
+      "id": "orchestrator",
+      "lane": 0,
+      "row": 0,
+      "title": "GST Orchestrator",
+      "detail": "VISION.md + DECISIONS.md\nintents/intent-registry.yaml",
+      "status": "building"
+    },
+    {
+      "id": "contracts",
+      "lane": 0,
+      "row": 1,
+      "title": "Frozen Contracts",
+      "detail": "contracts/construct-v0.1.ts\nfixtures/two-guild-skirmish.json",
+      "status": "building"
+    },
+    {
+      "id": "construct_runtime",
+      "lane": 1,
+      "row": 0,
+      "title": "construct-runtime (Leading Part)",
+      "owner": "Worker A (Steel Thread)",
+      "detail": "Mana pricer + IF/THEN sandbox\nOffline deterministic tick + SQLite log",
+      "status": "parked"
+    },
+    {
+      "id": "mana_arena",
+      "lane": 1,
+      "row": 1,
+      "title": "mana-arena (Luanti Mods)",
+      "owner": "Worker B",
+      "detail": "256x256 flat city + Core Mana\nVoxel deploy + FPS spell combat",
+      "status": "parked"
+    },
+    {
+      "id": "local_ai_bridge",
+      "lane": 2,
+      "row": 0,
+      "title": "local-ai-bridge (CLI)",
+      "owner": "Worker C",
+      "detail": "Open-source @siwc/local compiler\nLeftover inference -> Construct JSON",
+      "status": "parked"
+    },
+    {
+      "id": "web_spectator",
+      "lane": 2,
+      "row": 1,
+      "title": "web-spectator (fictor.cfd)",
+      "owner": "Worker D",
+      "detail": "Live 2D map + 50x replay scrubber\nInvite gate + 1-click template deploy",
+      "status": "parked"
+    }
+  ],
+  "edges": [
+    { "from": "orchestrator", "to": "contracts", "label": "freeze wave" },
+    { "from": "contracts", "to": "construct_runtime", "label": "verify", "dashed": true },
+    { "from": "contracts", "to": "mana_arena", "label": "verify", "dashed": true },
+    { "from": "contracts", "to": "local_ai_bridge", "label": "verify", "dashed": true },
+    { "from": "contracts", "to": "web_spectator", "label": "verify", "dashed": true },
+    { "from": "local_ai_bridge", "to": "construct_runtime", "label": "ConstructBlueprint" },
+    { "from": "construct_runtime", "to": "mana_arena", "label": "validated spawn/tick" },
+    { "from": "mana_arena", "to": "web_spectator", "label": "WS events + replay" }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "fixtureId": "two-guild-skirmish-v0.1",
+  "purpose": "Real acceptance fixture for Wave 01 construct-runtime validator and offline deterministic tick proof.",
+  "arena": {
+    "sizeBlocks": 256,
+    "seasonHours": 72,
+    "coreNodes": [
+      { "id": "core_center", "x": 128, "y": 1, "z": 128, "manaYieldPerHour": 120 }
+    ]
+  },
+  "guilds": [
+    {
+      "guildId": "guild_iron",
+      "name": "Iron Foundry",
+      "manaVault": 450,
+      "members": ["player_alpha"]
+    },
+    {
+      "guildId": "guild_spark",
+      "name": "Spark Raiders",
+      "manaVault": 300,
+      "members": ["player_beta"]
+    }
+  ],
+  "blueprints": [
+    {
+      "blueprintId": "bp_house_outpost",
+      "name": "Stone Watchhouse",
+      "kind": "HOUSE",
+      "ownerPlayerId": "player_alpha",
+      "guildId": "guild_iron",
+      "voxels": [
+        { "x": 0, "y": 0, "z": 0, "material": "STONE" },
+        { "x": 1, "y": 0, "z": 0, "material": "STONE" },
+        { "x": 2, "y": 0, "z": 0, "material": "IRON" },
+        { "x": 0, "y": 1, "z": 0, "material": "GLASS" }
+      ],
+      "mobilitySpeed": 0,
+      "sensorTickSec": 5,
+      "maxHp": 400,
+      "rules": [
+        { "ruleId": "r1", "priority": 1, "trigger": "ON_INTERACT", "action": "LOCK_ACCESS" },
+        { "ruleId": "r2", "priority": 2, "trigger": "ON_LOW_HP", "threshold": 50, "action": "REPAIR_SELF" }
+      ],
+      "compiledBy": "WEB_TEMPLATE",
+      "expectedValid": true
+    },
+    {
+      "blueprintId": "bp_animal_hound",
+      "name": "Perimeter Hound",
+      "kind": "ANIMAL",
+      "ownerPlayerId": "player_alpha",
+      "guildId": "guild_iron",
+      "voxels": [
+        { "x": 0, "y": 0, "z": 0, "material": "IRON" },
+        { "x": 0, "y": 1, "z": 0, "material": "MANA_CONDUIT" }
+      ],
+      "mobilitySpeed": 4,
+      "sensorTickSec": 2,
+      "maxHp": 120,
+      "rules": [
+        { "ruleId": "r1", "priority": 1, "trigger": "ON_SEE_ENEMY", "threshold": 16, "action": "EMIT_GUILD_ALERT" },
+        { "ruleId": "r2", "priority": 2, "trigger": "ON_LOW_HP", "threshold": 30, "action": "MOVE_RETREAT" },
+        { "ruleId": "r3", "priority": 3, "trigger": "ON_TICK_INTERVAL", "threshold": 4, "action": "MOVE_PATROL" }
+      ],
+      "compiledBy": "SIWC_LOCAL_CLI",
+      "expectedValid": true
+    },
+    {
+      "blueprintId": "bp_machine_turret",
+      "name": "Arc Sentinel",
+      "kind": "MACHINE",
+      "ownerPlayerId": "player_alpha",
+      "guildId": "guild_iron",
+      "voxels": [
+        { "x": 0, "y": 0, "z": 0, "material": "IRON" },
+        { "x": 0, "y": 1, "z": 0, "material": "MANA_CONDUIT" },
+        { "x": 0, "y": 2, "z": 0, "material": "IRON" }
+      ],
+      "mobilitySpeed": 0,
+      "sensorTickSec": 1,
+      "maxHp": 220,
+      "rules": [
+        { "ruleId": "r1", "priority": 1, "trigger": "ON_SEE_ENEMY", "threshold": 20, "action": "CAST_SPELL", "targetRef": "bp_spell_bolt" },
+        { "ruleId": "r2", "priority": 2, "trigger": "ON_MANA_LOW", "threshold": 15, "action": "EMIT_GUILD_ALERT" }
+      ],
+      "compiledBy": "SIWC_LOCAL_CLI",
+      "expectedValid": true
+    },
+    {
+      "blueprintId": "bp_spell_bolt",
+      "name": "Snap Arc Bolt",
+      "kind": "SPELL",
+      "ownerPlayerId": "player_alpha",
+      "guildId": "guild_iron",
+      "voxels": [],
+      "mobilitySpeed": 0,
+      "sensorTickSec": 1,
+      "maxHp": 1,
+      "rules": [],
+      "spellPhysics": {
+        "shape": "RAYCAST",
+        "damage": 24,
+        "rangeBlocks": 24,
+        "radiusBlocks": 0,
+        "cooldownSec": 0.6
+      },
+      "compiledBy": "SIWC_LOCAL_CLI",
+      "expectedValid": true
+    },
+    {
+      "blueprintId": "bp_spell_exploit_nuke",
+      "name": "Server Wipe Nuke",
+      "kind": "SPELL",
+      "ownerPlayerId": "player_beta",
+      "guildId": "guild_spark",
+      "voxels": [],
+      "mobilitySpeed": 0,
+      "sensorTickSec": 1,
+      "maxHp": 1,
+      "rules": [],
+      "spellPhysics": {
+        "shape": "PROJECTILE",
+        "damage": 9999,
+        "rangeBlocks": 256,
+        "radiusBlocks": 64,
+        "cooldownSec": 0.05
+      },
+      "compiledBy": "MANUAL_JSON",
+      "expectedValid": false,
+      "expectedRejectionContains": "exceeds MAX_SPELL"
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+# Atomic Intent Registry — Fictor (Programmable Construct Sandbox)
+# Rules:
+# - Never silently promote an `idea` to a `requirement` or a `hypothesis` to a `fact`.
+# - Never delete superseded items; link them via `supersedes: INT-xxx`.
+# - Mark `status: verified` ONLY with recorded test output or human acceptance.
+
+project: "Fictor"
+updated_at: "2026-12-22"
+
+records:
+  - id: INT-001
+    type: decision
+    container: mana-arena
+    maturity: spec
+    status: approved
+    statement: "Build on top of an existing open-source voxel engine (Luanti flat world) instead of writing a 3D engine from scratch."
+    rationale: "Eliminates rendering, physics, and netcode bottlenecks so engineering focuses on programmable constructs and guild warfare."
+    source: "Founder direction (2026-12-22): 'fix buidl on top of existing game'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-002
+    type: constraint
+    container: root
+    maturity: spec
+    status: approved
+    statement: "Keep the entire core game, mods, and local AI bridge open-source (MIT) and moddable."
+    rationale: "Enables developer community modding, public auditing, and eligibility for OpenAI open-source local SIWC integration."
+    source: "Founder direction (2026-12-22): 'game is opensource , and access gated modable'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-003
+    type: constraint
+    container: mana-arena
+    maturity: spec
+    status: approved
+    statement: "Zero server-side NPCs and zero Mafia/narrative lore baggage."
+    rationale: "Eliminates idle AI costs and complex narrative systems; all agency comes from players and their deployed constructs."
+    source: "Founder direction (2026-12-22): 'no mafia shit ... no npc , flat world'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-004
+    type: requirement
+    container: mana-arena
+    maturity: spec
+    status: approved
+    statement: "Run a scarce, flat bounded city arena (default 256x256) with high-yield central Mana cores and a 72-hour Hold-the-Core season clock."
+    rationale: "Scarcity + a visible center forces alliances, trade, and war even with small concurrent player counts."
+    source: "Founder direction (2026-12-22): 'land is scarce ... flat world with indications to freaking build and war'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-005
+    type: requirement
+    container: construct-runtime
+    maturity: spec
+    status: approved
+    statement: "Unify all user-generated assets (houses, animals, machines, spells) under one Mana-bound Construct schema."
+    rationale: "Keeps specs identical across all UGC types and enforces one conserved physics and upkeep law."
+    source: "Founder direction (2026-12-22): 'all animals machine and all are output programmable logic is defined ... daily deoloy animals or houses or machines or anhthing mana it is'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-006
+    type: requirement
+    container: construct-runtime
+    maturity: spec
+    status: approved
+    statement: "Price every construct deployment, upkeep, and spell cast deterministically from finite Mana based on mass, mobility, tick rate, damage, range, and radius."
+    rationale: "Prevents prompt-invented superweapons and makes Mana supply lines a real strategic target in guild wars."
+    source: "Founder direction (2026-12-22): 'create things like spells as well but mana is limited there will be some logic final nothing else'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-007
+    type: constraint
+    container: construct-runtime
+    maturity: spec
+    status: approved
+    statement: "Restrict construct behavior to a fixed sandboxed IF/THEN trigger-and-action vocabulary with zero arbitrary server code execution."
+    rationale: "Guarantees deterministic server safety, zero exploit crashes, and predictable modding boundaries."
+    source: "Founder direction (2026-12-22): 'programmable logic is defined ... some logic final nothing else'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-008
+    type: requirement
+    container: mana-arena
+    maturity: spec
+    status: approved
+    statement: "Support fast FPS CoD-style spell combat, building, guild formation, and open player-to-player negotiation and warfare."
+    rationale: "Players play as summoners/wizards actively fighting and scheming alongside their programmable constructs."
+    source: "Founder direction (2026-12-22): 'literal cod in minecraft from scratch , yet all are summoners and wizards ... fight make guild warring strategies'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-009
+    type: requirement
+    container: construct-runtime
+    maturity: spec
+    status: approved
+    statement: "Keep deployed constructs executing their saved deterministic behavior after the player logs out, logging all events for later inspection and agent debrief."
+    rationale: "Post-leaving persistence is the core retention hook while costing $0 in server-side AI inference."
+    source: "Founder direction (2026-12-22): 'agents can pick up behaviour on auto and save resources and you can view it later as well and talk to agent ... post leaving is the interesting thing'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-010
+    type: requirement
+    container: mana-arena
+    maturity: spec
+    status: approved
+    statement: "Refresh a bounded daily Mana deployment allowance per active player, supplemented by scarce harvestable/lootable in-world Mana."
+    rationale: "Paces world expansion and forces guilds to coordinate daily deployments for sieges and defenses."
+    source: "Founder direction (2026-12-22): 'daily deoloy animals or houses or machines or anhthing mana it is'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-011
+    type: requirement
+    container: construct-runtime
+    maturity: spec
+    status: approved
+    statement: "Power down constructs into dormant/lootable states when their owner or guild runs out of upkeep Mana."
+    rationale: "Prevents abandoned bases from permanently cluttering scarce land and creates raidable supply-line targets."
+    source: "Founder direction (2026-12-22): 'land is scarce ... mana is limited'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-012
+    type: requirement
+    container: local-ai-bridge
+    maturity: spec
+    status: approved
+    statement: "Provide an open-source local AI compiler client (Sign in with ChatGPT @siwc/local + local LLM fallback) that turns personal leftover inference into validated Construct JSON blueprints."
+    rationale: "Delivers the 'your token, your logic' pitch while staying strictly compliant with OpenAI SIWC Section 3.1 (no token pooling or background hosted calls)."
+    source: "Founder direction (2026-12-22): 'login with ai ... inference is the currency ... your token your logic'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-013
+    type: requirement
+    container: web-spectator
+    maturity: discovery
+    status: approved
+    statement: "Gate server admission with invite codes / allowlist while keeping the top-down live map and replay viewer publicly watchable on fictor.cfd."
+    rationale: "Eliminates download friction for X/social traffic and turns live guild wars into zero-friction spectator entertainment."
+    source: "Founder direction (2026-12-22): 'access gated ... check the whole onboarding timeline'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-014
+    type: requirement
+    container: web-spectator
+    maturity: discovery
+    status: approved
+    statement: "Include a 50x Map Replay scrubber displaying tile flips, construct raids, and public treaty/betrayal chat receipts."
+    rationale: "Lets players record 15-20s viral timelapse clips directly without manual video editing."
+    source: "Founder direction (2026-12-22): 'viral template ... view it later'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-015
+    type: requirement
+    container: web-spectator
+    maturity: discovery
+    status: approved
+    statement: "Allow new admitted players to deploy their first starter Construct (House, Animal, Machine, or Spell) within 90 seconds before downloading the Luanti client."
+    rationale: "Prevents onboarding bounce while immediately demonstrating programmable UGC + Mana deployment."
+    source: "Founder direction (2026-12-22): 'check is the whole onboarding timeline'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-016
+    type: constraint
+    container: root
+    maturity: spec
+    status: approved
+    statement: "Keep monetization (Pump.fun / creator fees) strictly external to in-game Mana, combat stats, and SIWC plan usage."
+    rationale: "Preserves fair open-source guild competition and avoids OpenAI ToS or online money-gaming compliance conflicts."
+    source: "Founder direction (2026-12-22): 'monetize, obviously, from pumpfun'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-017
+    type: hypothesis
+    container: root
+    maturity: discovery
+    status: proposed
+    statement: "Pitching Fictor as 'use your leftover AI inference to compile a voxel army and fight a 72-hour guild war' drives organic dev beta signups and shareable clips."
+    rationale: "Differentiates Fictor from generic AI chatbots and AAA voxel games."
+    source: "Founder direction (2026-12-22): 'use your leftover inference to do X ... competition is for losers'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-018
+    type: idea
+    container: mana-arena
+    maturity: discovery
+    status: proposed
+    statement: "Support player-submitted GitHub PR mods that expand the bounded voxel block palette and approved trigger/action opcodes between seasons."
+    rationale: "Compounds open-source contributor ownership without destabilizing active 72-hour seasons."
+    source: "Founder direction (2026-12-22): 'game is opensource , and access gated modable'"
+    unlock_condition: "First 72-hour Season 1 completes cleanly with verified Mana conservation."
+    supersedes: null
+    proof: null
