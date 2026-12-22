@@ -1,0 +1,12 @@
+{
+  "source": "https://github.com/shreyan001/gst-agent-skills",
+  "commit": "2ec5032d4f4b6b94c60f48310fcf9c6e58e38e7e",
+  "scope": "project",
+  "path": ".agents/skills",
+  "skills": [
+    "gst-orchestrator",
+    "gst-subsystem-worker"
+  ],
+  "verified_file_count": 17,
+  "upstream_scripts_executed": false
+}

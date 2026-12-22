@@ -1,0 +1,82 @@
+{
+  "title": "<Project Name> — Live Container & Contract Map",
+  "subtitle": "Green = Verified | Amber = Building | Red = Blocked | Gray = Parked | Dashed = Frozen Contract Check",
+  "lanes": [
+    "Input",
+    "Orchestration & Contracts",
+    "Parallel Container Workers"
+  ],
+  "nodes": [
+    {
+      "id": "founder",
+      "lane": 0,
+      "row": 1,
+      "title": "Founder Context",
+      "detail": "Voice dumps, chats, notes\n(All raw dumps arrive here)",
+      "status": "verified"
+    },
+    {
+      "id": "orchestrator",
+      "lane": 1,
+      "row": 0,
+      "title": "Main Orchestrator",
+      "owner": "Astra (or chosen host)",
+      "detail": "gst-orchestrator skill\nVision + Intents + Unification",
+      "status": "building"
+    },
+    {
+      "id": "canonical",
+      "lane": 1,
+      "row": 1,
+      "title": "Canonical Git Store",
+      "detail": "VISION.md + intent-registry.yaml\nsystem-graph.json + STATE.md",
+      "status": "building"
+    },
+    {
+      "id": "contracts",
+      "lane": 1,
+      "row": 2,
+      "title": "Contracts Layer",
+      "detail": "Read-only during waves\nPost-wave live smoke check",
+      "status": "building"
+    },
+    {
+      "id": "container_a",
+      "lane": 2,
+      "row": 0,
+      "title": "Container A (Leading Part)",
+      "owner": "Antigravity",
+      "detail": "Core state + local runtime\nPareto 20% Slice 1",
+      "status": "building"
+    },
+    {
+      "id": "container_b",
+      "lane": 2,
+      "row": 1,
+      "title": "Container B",
+      "owner": "Codex",
+      "detail": "UI / Client surface\nWatches Container A contract",
+      "status": "parked"
+    },
+    {
+      "id": "container_c",
+      "lane": 2,
+      "row": 2,
+      "title": "Container C",
+      "owner": "Helium / Firstmate Crew",
+      "detail": "External adapter / capture\nIsolated boundary",
+      "status": "parked"
+    }
+  ],
+  "edges": [
+    { "from": "founder", "to": "orchestrator", "label": "raw dumps" },
+    { "from": "orchestrator", "to": "canonical", "label": "atomic INTs" },
+    { "from": "canonical", "to": "contracts", "label": "freeze wave" },
+    { "from": "orchestrator", "to": "container_a", "label": "slice packet" },
+    { "from": "orchestrator", "to": "container_b", "label": "slice packet" },
+    { "from": "orchestrator", "to": "container_c", "label": "slice packet" },
+    { "from": "contracts", "to": "container_a", "label": "verify", "dashed": true },
+    { "from": "contracts", "to": "container_b", "label": "verify", "dashed": true },
+    { "from": "contracts", "to": "container_c", "label": "verify", "dashed": true }
+  ]
+}

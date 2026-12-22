@@ -1,0 +1,21 @@
+# Atomic Intent Registry — Single Source of Truth for Expressed Context
+# Rules:
+# - Never silently promote an `idea` to a `requirement` or a `hypothesis` to a `fact`.
+# - Never delete superseded items; link them via `supersedes: INT-xxx`.
+# - Mark `status: verified` ONLY with recorded test output or human acceptance.
+
+project: "<project-name>"
+updated_at: "YYYY-MM-DD"
+
+records:
+  - id: INT-001
+    type: requirement        # requirement | idea | preference | decision | hypothesis | constraint | open_question | deferred | rejected
+    container: root          # root | <container-id> | unassigned
+    maturity: discovery      # discovery | validation | spec | build
+    status: proposed         # proposed | approved | verified | superseded
+    statement: "Replace with exact founder intent in plain language."
+    rationale: "Why this matters or what failure mode it prevents."
+    source: "voice-dump-01/line-1"
+    unlock_condition: null
+    supersedes: null
+    proof: null
