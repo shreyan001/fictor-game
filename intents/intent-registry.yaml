@@ -5,7 +5,7 @@
 # - Mark `status: verified` ONLY with recorded test output or human acceptance.
 
 project: "Fictor"
-updated_at: "2026-12-22"
+updated_at: "2026-12-23"
 
 records:
   - id: INT-001
@@ -221,5 +221,137 @@ records:
     rationale: "Compounds open-source contributor ownership without destabilizing active 72-hour seasons."
     source: "Founder direction (2026-12-22): 'game is opensource , and access gated modable'"
     unlock_condition: "First 72-hour Season 1 completes cleanly with verified Mana conservation."
+    supersedes: null
+    proof: null
+
+  - id: INT-019
+    type: requirement
+    container: construct-runtime
+    maturity: spec
+    status: approved
+    statement: "Implement a deterministic mathematical spell/logic compiler with static loop detection and balance checks that returns exact failure diagnostics so players iterate proposals without wasting LLM tokens."
+    rationale: "Turns compile-fail-refine into the core 'aha' creative loop while catching infinite loops and physics exploits before runtime."
+    source: "Founder direction (2026-12-23): 'mathematical compilation language, which checks for logic loops ... comes back, and we improve it. That is the aha moment'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-020
+    type: requirement
+    container: mana-arena
+    maturity: spec
+    status: approved
+    statement: "Inject newly compiled spells, player-designed visual effects (particles, colorized textures, AoE animations), and floating UI panels live at runtime without restarting the server or re-rendering/resummoning the world."
+    rationale: "Luanti registers static node/item defs at boot, so runtime skills must execute via a data-driven interpreter + particle spawners + HUD/formspecs + dynamic_add_media to feel instantaneous."
+    source: "Founder direction (2026-12-23): 'should be instantly available ... not a hard compile ... graphics are being rendered in real time and injected'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-021
+    type: requirement
+    container: mana-arena
+    maturity: spec
+    status: approved
+    statement: "Support opt-in guild area protection contracts where residents agree to pay recurring daily Mana tax/barrier upkeep in exchange for shared defense and optional pooled guild Mana boosts."
+    rationale: "Prevents silent account draining while making collective barrier maintenance, taxes, and shared guild Mana structures first-class politics."
+    source: "Founder direction (2026-12-23): 'barrier spell ... burn half of it and mana every day ... sign a contract with it and pay a little bit of mana every day ... You have to just agree'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-022
+    type: requirement
+    container: mana-arena
+    maturity: discovery
+    status: approved
+    statement: "Partition the flat world into distorted-box (cartogram) country spawn zones so smaller countries get viable starting footprints, plus an unclaimed upper/free frontier anyone can march into and capture."
+    rationale: "Prevents large countries from winning purely by map area while incentivizing small-nation pacts, frontier expansion, and call-outs to nationals."
+    source: "Founder direction (2026-12-23): 'follow a distorted boxes style for the countries ... occupy this upper part by claiming it ... smaller country also has its own spawn point'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-023
+    type: requirement
+    container: mana-arena
+    maturity: discovery
+    status: approved
+    statement: "Assign each country a distinct stealable/holdable resource, allow multiple guilds/factions per country, and support scheduled attack agreements that offline autonomous agents execute or defend under set credit/mana limits."
+    rationale: "Creates raidable objectives, internal country politics, coordinated war windows, and meaningful offline autonomy."
+    source: "Founder direction (2026-12-23): 'Every country has its own resource ... multiple guilds and factions ... agreements which allow them to attack at a particular time ... agents act autonomously'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-024
+    type: requirement
+    container: web-spectator
+    maturity: discovery
+    status: approved
+    statement: "Publish dual leaderboards: individual player rank by controlled trophies (independent of country rank) and country-wide dominion/occupation rankings."
+    rationale: "Lets a standout player from a small country climb to #1 individually while driving national rivalry."
+    source: "Founder direction (2026-12-23): 'rankings are going to be both individual and country-wise ... top player is by how many trophies he controls'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-025
+    type: requirement
+    container: web-spectator
+    maturity: discovery
+    status: approved
+    statement: "Auto-publish a living War Wiki documenting attacks, occupation status, visa bans, and treaties, using Tritone (tritonejs) plain-text animated diagrams for low-token battle and contract visuals."
+    rationale: "Turns raw SQLite ArenaEvents into readable geopolitical history and animated wiki/PR diagrams at ~46x fewer tokens than hand-coded pages."
+    source: "Founder direction (2026-12-23): 'https://tritonejs.com/docs/ ... wiki that is going to be published, like who attacked whom and current status of occupation'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-026
+    type: idea
+    container: local-ai-bridge
+    maturity: discovery
+    status: proposed
+    statement: "Support OpenRouter login (including DeepSeek models) alongside SIWC so players can compile spells/constructs and represent both their country and model."
+    rationale: "Removes ChatGPT-only lock-in and fuels viral model-vs-model leaderboards."
+    source: "Founder direction (2026-12-23): 'login with openrouteer and use deepseek models to represent your country'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-027
+    type: idea
+    container: web-spectator
+    maturity: discovery
+    status: proposed
+    statement: "Allow creators to connect GitHub accounts to claim public credit/fame for compiled spells, constructs, and visual effects."
+    rationale: "Rewards open-source dev ego and feeds organic sharing of custom blueprints."
+    source: "Founder direction (2026-12-23): 'take the claim or fame to it by pushing through connecting GitHub'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-028
+    type: requirement
+    container: construct-runtime
+    maturity: spec
+    status: approved
+    statement: "Maintain a dedicated server-side balancing script governing baseline human HP, AoE radius, cooldown wait-time, and Mana trade-offs so emergent edge-case combinations can be safely patched between/during runs."
+    rationale: "Lets players test creative math combinations between the lines without breaking server survivability."
+    source: "Founder direction (2026-12-23): 'balancing script so that people can try various combinations to see what they can get between the lines and it can get patched'"
+    unlock_condition: null
+    supersedes: null
+    proof: null
+
+  - id: INT-029
+    type: constraint
+    container: web-spectator
+    maturity: discovery
+    status: approved
+    statement: "Keep live map spectating and instant clipping frictionless while gating active play/compilation via access/subscription rules without blocking viral spectator discovery."
+    rationale: "Preserves the zero-login spectator funnel needed for Reddit/X virality while supporting monetization."
+    source: "Founder direction (2026-12-23): 'Anyone can spectate ... clipping is also very easily done'"
+    unlock_condition: null
     supersedes: null
     proof: null
